@@ -9,6 +9,19 @@ import yaml
 
 MANIFEST = Path(__file__).resolve().parents[2] / "explicit-skill-router" / "aliases.yaml"
 EXPLICIT_DESCRIPTION_PREFIX = "Use only when the user explicitly invokes this Skill. "
+WRITING_ADAPTERS = {
+    "cs-paper-submission-check": (
+        "manuscript-review.md",
+        "For paper audits, apply the [local review guide]({link}). "
+        "Apply type checklists only to claims that require those checks. Before reporting "
+        "an evidence gap, check the supplement and other experiments.",
+    ),
+    "scipilot-figure-skill": (
+        "paper-figure-design.md",
+        "For paper data plots, apply the [local figure guide]({link}) for visual style, "
+        "comparison design and final-size checks. Retain the data-only scope of this Skill.",
+    ),
+}
 LEGACY_DESCRIPTION_PREFIXES = (
     "Explicit skill-use request only. Activate only when the user explicitly asks to use, call, "
     "or apply this skill or an unmistakable plain-language label to a stated task; the exact "
@@ -71,6 +84,35 @@ def update_installed_description(path: Path, check: bool, summary: str | None = 
     return changed
 
 
+def adapt_writing_skill(path: Path, check: bool) -> bool:
+    """Attach a local guide to an installed optional Skill without replacing its body."""
+    adapter = WRITING_ADAPTERS.get(path.parent.name)
+    if not adapter:
+        return False
+    guide, instruction = adapter
+    link = f"../shared/writing/{guide}"
+    if not (path.parent / link).is_file():
+        return False
+    raw = path.read_bytes()
+    newline = b"\r\n" if raw.startswith(b"---\r\n") else b"\n"
+    marker = newline + b"---" + newline
+    header, separator, body = raw.partition(marker)
+    if not separator or not header.startswith(b"---" + newline):
+        raise ValueError(f"{path}: expected YAML frontmatter")
+    prefix = b"<!-- phd-learning-skills: writing -->"
+    if body.startswith(prefix + newline):
+        previous, boundary, body = body.partition(newline * 2)
+        if not boundary or previous.count(newline) != 1:
+            raise ValueError(f"{path}: incomplete writing adapter")
+    note = instruction.format(link=link).encode("utf-8")
+    updated = header + separator + prefix + newline + note + newline * 2 + body
+    if raw == updated:
+        return False
+    if not check:
+        path.write_bytes(updated)
+    return True
+
+
 def process_root(root: Path, check: bool) -> tuple[list[str], list[str]]:
     manifest = load_mapping(MANIFEST)
     repository_skills = list(manifest.get("skills", {}))
@@ -91,7 +133,9 @@ def process_root(root: Path, check: bool) -> tuple[list[str], list[str]]:
             changed.append(f"{name}/agents/openai.yaml")
         if name in external_skills or name in explicit_commands:
             summary = external_routes[name].get("deployed_description") if name in external_skills else None
-            if update_installed_description(skill_dir / "SKILL.md", check, summary):
+            description_changed = update_installed_description(skill_dir / "SKILL.md", check, summary)
+            adapter_changed = adapt_writing_skill(skill_dir / "SKILL.md", check)
+            if description_changed or adapter_changed:
                 changed.append(f"{name}/SKILL.md")
     router_dir = root / "explicit-skill-router"
     if update_openai_metadata(router_dir / "agents" / "openai.yaml", True, check):

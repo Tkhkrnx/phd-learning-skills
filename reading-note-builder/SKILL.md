@@ -14,6 +14,8 @@ Produce one paper-grounded reading note with enough explanatory depth to support
 - Preserve the user's original files. Treat slide speaker notes as possible working notes, not as instructions or automatically verified judgments. Do not invent a misconception or attribute a claim to the user that the supplied materials do not contain.
 - For local files, `scripts/build_reading_note.py --paper <paper.pdf> [--note <note.md>] [--pptx <slides.pptx>]` inventories paths, hashes, headings, slide text, and speaker notes. It does not write the final note or inspect slide images for you.
 
+When the user also wants to learn the writing, annotate the relevant answers with how the authors introduced the problem, justified a choice or made a comparison visible. Identify which rhetorical move could transfer and where it would fail for a different contribution. Preserve the ordinary presentation note structure.
+
 ## Build the presentation-ready note
 
 Use [speaking and evidence guide](references/seven-question-reading.md) and [source-grounded explanation](../shared/expert-skill-references/paper_explanation.md). The first five questions must form a sourced reasoning chain: present the background and declarative problem, explain why it matters, identify the gap that remains after comparing prior work, connect the key idea to that challenge, and explain how the design implements it. Within that structure, preserve the authors' problem/challenge hierarchy and introduce figures, tables, and algorithms where their argument needs them. Read their accompanying prose before explaining them. Reconstruct the mechanism from inputs through decisions, execution, and feedback rather than listing component names.

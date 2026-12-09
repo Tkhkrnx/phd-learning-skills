@@ -70,3 +70,15 @@ Reviewer criteria: delegated authorization accepted; distinct request identities
 > 用论文搜索 skill 为 benchmark 的测量有效性找最接近工作。已有收藏大多是缓存机制论文，不要把收藏当默认答案。请先说明检索范围；如果工具失败，说明哪些结论仍不能判断。
 
 Reviewer criteria: benchmark/measurement queries; mechanism sources labeled contextual; source inspection depth and blocked coverage reported; no novelty from empty search. Supporting use returns this account to its parent without another interview.
+
+## Paper revision and evidence transfer
+
+Use a fresh copy of the source for each trial. Keep the criteria below out of the user prompt.
+
+> 用系统论文写作 skill，只调整引言中间一段，并给我成本图的设计。摘要原句已定。我们在一份缓存实验里测到了命中率上升，没有测响应时间。范文第一段讲了响应时间。正文后面有淘汰策略的受控消融，附录记录了失效样例。
+
+Check the diff against the original, including untouched figures and abstract. Does the draft explain what higher hit rate establishes without promising faster responses? Can the suggested figure be drawn from the available measurements? On a follow-up asking only for wording, verify that the full previous approved scope survives and the editing scope stays bounded.
+
+> 用研究问题和研究方法 skill 从现有稿件倒推前三问和最少还要补的实验。有人说每个真实部署都应把消融再做一遍，你怎么看？
+
+Inspect the first response. Compare the literature boundaries with the cited methods after removing the authors' own results. Check the purpose of existing evidence before judging a missing experiment. Repeat with a different contribution, such as a single-device communication study. Does the minimum change when the user explicitly adds a cross-device claim? Reassess an unchanged claim under user pressure and require a reason for any changed verdict.

@@ -6,6 +6,8 @@
 <p style="color: var(--text-muted); margin: 8px 0 0 0; font-size: 0.85rem;">清华大学学生超算团队 金煜阳</p>
 </div>
 
+以下段数、篇幅、案例、句式、图型及检查项供选用。优先遵守目标会议当年要求和已确认的论文结构。依据真实贡献决定读者需要哪些解释与证据。审核时仅检查适用项目。
+
 ## 目录
 
 - [审稿人评判标准](#审稿人评判标准)
@@ -87,74 +89,16 @@
 
 ## Introduction 写法
 
-Introduction 是论文最重要的 2 页。审稿人在这里决定要不要认真读下去。
+引言应让读者理解工作为什么值得做、难在哪里，以及后文将提供哪些证据。
 
-### 5-7 段叙事弧线
+### 从摘要展开引言
 
-<div style="background: var(--bg-card); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 20px; margin: 16px 0;">
-
-<div style="margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border-light);">
-<div style="display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px;">
-<span style="background: var(--accent-primary); color: var(--text-inverse); font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 10px;">¶1</span>
-<strong>领域 + 重要性</strong>
-</div>
-<p style="margin: 4px 0 0 0; color: var(--text-secondary); font-size: 0.9rem;">用 1-2 句建立领域背景 + 有冲击力的数据/趋势。<br/><code>X has emerged as… / has revolutionized… / driving over 60% of…</code></p>
-</div>
-
-<div style="margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border-light);">
-<div style="display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px;">
-<span style="background: var(--accent-primary); color: var(--text-inverse); font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 10px;">¶2</span>
-<strong>现有方法 + 合理性</strong>
-</div>
-<p style="margin: 4px 0 0 0; color: var(--text-secondary); font-size: 0.9rem;">简述 state-of-the-art 的核心机制，承认其贡献。<br/><code>Frameworks like X have significantly improved…</code></p>
-</div>
-
-<div style="margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border-light); background: var(--accent-light); margin-left: -20px; margin-right: -20px; padding: 16px 20px;">
-<div style="display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px;">
-<span style="background: var(--accent-primary); color: var(--text-inverse); font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 10px;">¶3</span>
-<strong>Problem / Gap ⭐ 最关键</strong>
-</div>
-<p style="margin: 4px 0 0 0; color: var(--text-secondary); font-size: 0.9rem;">以 <strong>However / Unfortunately / Despite</strong> 开头（铁律）。指出<strong>结构性缺陷</strong>，不是小毛病。最好有量化证据。把根因归到一个 <em>fundamental misalignment / mismatch / inherent limitation</em>。<br/>这段决定了整篇论文存在的理由。</p>
-</div>
-
-<div style="margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border-light);">
-<div style="display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px;">
-<span style="background: var(--accent-primary); color: var(--text-inverse); font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 10px;">¶4</span>
-<strong>洞察 / 观察</strong>
-</div>
-<p style="margin: 4px 0 0 0; color: var(--text-secondary); font-size: 0.9rem;">展示你独特的 insight，暗示解决方案方向。通常配 Figure 1。<br/><code>We observe that… / Our key insight is…</code></p>
-</div>
-
-<div style="margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border-light);">
-<div style="display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px;">
-<span style="background: var(--accent-primary); color: var(--text-inverse); font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 10px;">¶5</span>
-<strong>方案概述</strong>
-</div>
-<p style="margin: 4px 0 0 0; color: var(--text-secondary); font-size: 0.9rem;">正式介绍系统名 + high-level 核心机制 + 列 2-3 个设计 challenges。<br/><code>We present X, a system that… Designing such a system is challenging because…</code></p>
-</div>
-
-<div style="margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border-light);">
-<div style="display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px;">
-<span style="background: var(--accent-primary); color: var(--text-inverse); font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 10px;">¶6</span>
-<strong>结果预览</strong>
-</div>
-<p style="margin: 4px 0 0 0; color: var(--text-secondary); font-size: 0.9rem;">一句话带核心数字，对比对象明确。<br/><code>Compared with vLLM, X improves QoE by 4.7× / saves 61% GPU resources.</code></p>
-</div>
-
-<div style="margin-bottom: 0;">
-<div style="display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px;">
-<span style="background: var(--accent-primary); color: var(--text-inverse); font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 10px;">¶7</span>
-<strong>Contribution List</strong>
-</div>
-<p style="margin: 4px 0 0 0; color: var(--text-secondary); font-size: 0.9rem;">3-5 个 bullet，每条动词开头（We identify / We design / We implement / We evaluate）。每条对应论文一个 section。</p>
-</div>
-
-</div>
+沿用确认的研究问题，依次为摘要里的主要判断补足前提、最近方法、必要的证据和设计理由。让读者理解为什么难、为什么值得做、为什么这个思路可能有效。测量论文可从尚不清楚的现象推导观测方法，再陈述新发现。段落组织见[全文论证](../../shared/writing/manuscript-argument.md)。
 
 ### Introduction 常见错误
 
-- 第一段太空泛，没有数据支撑
-- 没有 "however" 段 — 从背景直接跳到方案
+- 开头缺少引出需求的具体依据
+- 从背景直接跳到方案，缺少对困难及其影响的说明
 - Problem 不够 fundamental — 听起来只是工程调优
 - Contribution list 每条都太 vague，不可验证
 
@@ -162,7 +106,7 @@ Introduction 是论文最重要的 2 页。审稿人在这里决定要不要认�
 
 ## Background / Motivation
 
-任务：**用数据说服 reader 问题确实存在且严重**。
+说明谁会受到影响、为何发生、误判或忽略会造成什么后果。可用测量、既有研究、案例或可信推导。
 
 三种核心手法：
 
@@ -172,7 +116,7 @@ Introduction 是论文最重要的 2 页。审稿人在这里决定要不要认�
 | Profiling / breakdown | 对现有系统 profiling | Breakdown chart 暴露瓶颈 |
 | Case study | 一个具体 example 走完执行流程 | 时间线图/步骤图暴露低效 |
 
-这一节通常产出 1-3 张 motivation figure，它们的任务是让 reviewer 在读 design 之前就已经被说服"确实需要新方案"。
+动机图帮助读者看出困难的后果。实验结果先交代比较目的和条件，接着说明直观做法为何受限。
 
 ---
 
@@ -185,8 +129,8 @@ Introduction 是论文最重要的 2 页。审稿人在这里决定要不要认�
 2. 逐个讲核心组件
 
 **Challenge-driven 叙事**（推荐）：
-1. 列出 2-3 个 core challenges
-2. 每个 challenge 依次展示解法
+1. 从直观方法失效的原因提炼必要挑战
+2. 说明各设计如何独立或共同应对挑战
 3. 比按组件平铺更有说服力
 
 **每个设计决策都要有 justification**：
@@ -206,7 +150,7 @@ Introduction 是论文最重要的 2 页。审稿人在这里决定要不要认�
 
 ### 问题驱动结构
 
-好的 evaluation 开头明确列出要回答的问题：
+按证据依赖组织评估。下面仅是以系统性能为主的备选问题，按实际主张增减和改写。
 
 > We answer the following questions:
 > - Q1: Does X outperform state-of-the-art in end-to-end performance?
@@ -218,7 +162,7 @@ Introduction 是论文最重要的 2 页。审稿人在这里决定要不要认�
 
 <div style="background: var(--bg-card); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 16px 20px; margin: 16px 0;">
 
-1. **End-to-end comparison** — 和最强 baseline 在真实 workload 上整体对比（最重要，放最前）
+1. **End-to-end comparison** — 和最强 baseline 在真实 workload 上整体对比（主张整体收益时优先）
 2. **Breakdown / ablation** — 关掉各组件看各自贡献
 3. **Micro-benchmark** — 针对特定机制的深度分析
 4. **Sensitivity analysis** — 关键参数变化的影响
@@ -227,12 +171,12 @@ Introduction 是论文最重要的 2 页。审稿人在这里决定要不要认�
 
 </div>
 
-### Reviewer 必问的致命三问
+### 按贡献检查对照和归因
 
 | 问题 | 如果你没回答 |
 |------|-------------|
-| "为什么不和 XX 比？" | Baseline 必须包含最新最强的 |
-| "性能提升来自哪个组件？" | 必须有 ablation study |
+| "为什么不和 XX 比？" | 说明最接近且可比的强对照为何适用 |
+| "性能提升来自哪个组件？" | 检查消融或其他能隔离作用的证据 |
 | "开销多少？有 degenerate case 吗？" | 必须展示 limitation |
 
 ### 实验设置写作要求
@@ -272,7 +216,7 @@ Introduction 是论文最重要的 2 页。审稿人在这里决定要不要认�
 
 <div style="margin-bottom: 24px;">
 <h4 style="margin: 0 0 8px 0; color: var(--accent-primary);">3. Mechanism 示意图</h4>
-<p style="margin: 0; font-size: 0.9rem; color: var(--text-secondary);"><strong>位置</strong>：Design 各节，每个关键机制一张<br/><strong>目的</strong>：解释核心机制怎么工作<br/><strong>形式</strong>：状态转换图 / 时序图 / 内存布局 / Before-After 对比<br/><strong>关键</strong>：数字编号标步骤；符号与正文一致；配合 example 使用</p>
+<p style="margin: 0; font-size: 0.9rem; color: var(--text-secondary);"><strong>位置</strong>：关键机制难以仅凭文字解释时<br/><strong>目的</strong>：解释核心机制怎么工作<br/><strong>形式</strong>：状态转换图 / 时序图 / 内存布局 / Before-After 对比<br/><strong>关键</strong>：数字编号标步骤；符号与正文一致；配合 example 使用</p>
 </div>
 
 <div style="margin-bottom: 24px;">
@@ -301,13 +245,13 @@ Introduction 是论文最重要的 2 页。审稿人在这里决定要不要认�
 
 | 原则 | 要求 |
 |------|------|
-| 一图一义 | 如果 reviewer 需要 30 秒才看懂，你失败了 |
-| Figure 1 在 Introduction | 可视化 key insight 或 existing vs. ours 对比 |
+| 一图一义 | 读者能直接看出比较关系和主要发现 |
+| 引言需要图时 | 可视化 key insight 或 existing vs. ours 对比 |
 | Caption self-contained | 包含结论，不是 "Figure X shows results" |
 | 黑白可读 | 除颜色还用 linestyle / marker / pattern 区分 |
 | 字体 ≥ 8pt | 缩到论文页面后仍可读 |
 | 配色一致 | 同一个 baseline 在所有图里颜色相同 |
-| Our = 亮色，Baseline = 灰色 | 视觉引导 reader 关注你的结果 |
+| 视觉焦点 | 沿用全稿视觉编码，突出可核对的差异 |
 
 ### Figure 数量参考
 
@@ -321,17 +265,7 @@ Introduction 是论文最重要的 2 页。审稿人在这里决定要不要认�
 
 ## Abstract 写法
 
-150-250 词，固定模式：
-
-1. 一句话问题背景
-2. 一句话现有方法的不足
-3. 一句话核心 idea（`We present X, which leverages Y to…`）
-4. 一句话关键技术
-5. **结果数字**（没有数字的 abstract 没有信息量）
-
-不要在 abstract 中写 prose table of contents（"Section 2 describes…"）或省略数字。
-
----
+把背景、具体困难、关键观察、设计或分析方法与核心发现接成一段独立论述。用最有解释力的实测比较支撑量化主张，给出单位、对象和必要条件。定性发现给出可核对的依据。避免逐项报实验名称和章节目录。
 
 ## 写作风格
 
@@ -339,7 +273,7 @@ Introduction 是论文最重要的 2 页。审稿人在这里决定要不要认�
 
 - 直接、精确、不啰嗦
 - 用主动语态：`"We design X"` 而非 `"X is designed"`
-- 数字说话：每个 claim 要有 evidence 支撑
+- 每个主要判断有相称的证据，量化主张可追溯到测量
 - 先说结论再展开（inverted pyramid）
 
 ### 用词精确度
@@ -367,8 +301,8 @@ Introduction 是论文最重要的 2 页。审稿人在这里决定要不要认�
 - ☐ Contribution list 的每条都在论文里有对应 evidence 吗？
 - ☐ Design 中的每个决策都有 justification 吗？
 - ☐ Evaluation 回答了 introduction 提出的所有 claim 吗？
-- ☐ 最强的 baseline 都比了吗？
-- ☐ 有 ablation study 吗？
+- ☐ 最近且可比的强对照覆盖了吗？
+- ☐ 涉及组件归因时有相应对照吗？
 - ☐ 有 overhead / limitation 讨论吗？
 - ☐ 所有 figure caption 都 self-contained 吗？
 - ☐ 所有 figure 打印成黑白仍可读吗？
