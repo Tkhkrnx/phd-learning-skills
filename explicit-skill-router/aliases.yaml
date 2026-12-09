@@ -125,6 +125,7 @@ external_skills:
       - pre-submission check
       - 论文投稿检查
       - 投稿前审查
+      - 投稿前检查
   planning-with-files:
     deployed_description: Maintain file-backed plans for explicitly requested long-running work.
     labels:

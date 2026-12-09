@@ -10,6 +10,7 @@ import yaml
 from shared.scripts.enforce_explicit_skill_policy import (
     EXPLICIT_DESCRIPTION_PREFIX,
     MANIFEST,
+    adapt_writing_skill,
     process_root,
 )
 
@@ -18,6 +19,31 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class ExplicitSkillPolicyTests(unittest.TestCase):
+    def test_optional_guides_preserve_external_content_and_invocation_policy(self):
+        for name, guide in [
+            ("scipilot-figure-skill", "paper-figure-design.md"),
+            ("cs-paper-submission-check", "manuscript-review.md"),
+        ]:
+            with self.subTest(name=name), tempfile.TemporaryDirectory() as tmp:
+                entry = Path(tmp) / name / "SKILL.md"
+                entry.parent.mkdir()
+                header = b"---\r\ndisable-model-invocation: true\r\n---\r\n"
+                body = b"\r\n# Original\r\n\r\nUser changes.\r\n"
+                entry.write_bytes(header + body)
+                self.assertFalse(adapt_writing_skill(entry, check=False))
+                guide_path = Path(tmp) / "shared" / "writing" / guide
+                guide_path.parent.mkdir(parents=True)
+                shutil.copyfile(ROOT / "shared" / "writing" / guide, guide_path)
+                self.assertTrue(adapt_writing_skill(entry, check=True))
+                self.assertEqual(header + body, entry.read_bytes())
+                self.assertTrue(adapt_writing_skill(entry, check=False))
+                updated = entry.read_bytes()
+                self.assertTrue(updated.startswith(header))
+                self.assertTrue(updated.endswith(body))
+                self.assertIn(f"../shared/writing/{guide}".encode(), updated)
+                self.assertFalse(adapt_writing_skill(entry, check=False))
+                self.assertEqual(updated, entry.read_bytes())
+
     def test_repository_policy_has_no_drift(self):
         changed, missing = process_root(ROOT, check=True)
         self.assertEqual([], missing)

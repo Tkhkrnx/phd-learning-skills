@@ -6,6 +6,8 @@
 <p style="color: var(--text-muted); margin: 8px 0 0 0; font-size: 0.85rem;">清华大学学生超算团队 金煜阳</p>
 </div>
 
+以下段数、篇幅、案例、句式、图型及检查项供选用。优先遵守目标会议当年要求和已确认的论文结构。依据真实贡献决定读者需要哪些解释与证据。审核时仅检查适用项目。
+
 ## 目录
 
 - [HPC 论文 vs. 系统论文的区别](#hpc-论文-vs-系统论文的区别)
@@ -27,15 +29,14 @@
 
 <div style="background: var(--bg-card); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 20px; margin: 16px 0;">
 
-HPC 论文的核心叙事围绕**「性能」**展开——不是构建新系统，而是让计算**尽可能接近硬件极限**。
+系统和 HPC 研究可以重叠。按主要结论选择评估重心。
 
-| 维度 | OSDI/SOSP 系统论文 | SC/PPoPP/ICS HPC 论文 |
-|------|-------------------|----------------------|
-| 核心关注 | 新抽象/新机制/新架构 | 性能——接近硬件极限 |
-| 创新来源 | 新的 system design idea | 新的优化技术/算法/并行策略 |
-| 评判标准 | 设计是否 elegant、通用 | 性能提升是否显著、是否接近 peak |
-| Evaluation 重心 | End-to-end + ablation | Scaling + roofline + breakdown |
-| 硬件依赖 | 通常抽象掉硬件 | 深度绑定具体硬件特性 |
+| 主要结论 | 读者需要看到 |
+| --- | --- |
+| 新的优化改善性能 | 同等条件下的时间或吞吐变化、资源代价与收益来源 |
+| 利用了某个硬件特性 | 数据移动、计算或通信瓶颈的测量及改变这项特性的对照 |
+| 算法适合更大规模 | 问题规模、资源数量、扩展趋势与限制 |
+| 实证研究改变了已有认识 | 观测有效性、反例、适用范围及对决策的影响 |
 
 </div>
 
@@ -84,9 +85,9 @@ HPC 论文的核心叙事围绕**「性能」**展开——不是构建新系统
 
 - 性能提升来自不公平的 baseline 比较（不同硬件/编译选项/精度）
 - 没有性能分析——只说 "fast" 但不解释为什么
-- 只在单节点/单 GPU 测试，没有 scaling 实验
+- 声称跨节点扩展却只有单节点测量
 - 优化 trick 过于 case-specific，缺乏通用性
-- 没有和 vendor-tuned library 比较（cuBLAS, FFTW, oneMKL）
+- 有直接可比的 vendor-tuned library 却未说明为何排除（cuBLAS, FFTW, oneMKL）
 - 实验不可复现
 
 ---
@@ -148,9 +149,9 @@ SC/PPoPP 论文典型分配（10-12 页）：
 <div style="margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border-light);">
 <div style="display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px;">
 <span style="background: var(--accent-primary); color: var(--text-inverse); font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 10px;">¶5</span>
-<strong>结果预览（HPC 论文必须详细）</strong>
+<strong>结果预览（按贡献选指标）</strong>
 </div>
-<p style="margin: 4px 0 0 0; color: var(--text-secondary); font-size: 0.9rem;">必须包含：Speedup 数字 + 绝对性能（FLOPS）+ 规模 + 峰值效率。<br/><code>X achieves Y PFLOPS on Z GPUs (W% of peak), a Nx speedup over SOTA</code></p>
+<p style="margin: 4px 0 0 0; color: var(--text-secondary); font-size: 0.9rem;">交代同等条件下的绝对量、相对差异与规模。计算密集工作的示例如下。<br/><code>X achieves Y PFLOPS on Z GPUs (W% of peak), a Nx speedup over SOTA</code></p>
 </div>
 
 <div style="margin-bottom: 0;">
@@ -192,7 +193,7 @@ HPC 论文的 Background 需覆盖两个方面：
 
 </div>
 
-### 必做的分析
+### 按瓶颈选择分析方法
 
 | 分析类型 | 回答什么问题 | 工具 |
 |----------|-------------|------|
@@ -254,14 +255,14 @@ HPC 论文的 Background 需覆盖两个方面：
 
 ## Evaluation Section
 
-### HPC 论文 Evaluation 的六大必做维度
+### 按论文主张选用的评估维度
 
 <div style="background: var(--bg-card); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 20px; margin: 16px 0;">
 
 **1. Strong Scaling**
 - 固定问题规模，增加资源
 - 报告 parallel efficiency = actual speedup / ideal speedup
-- 必须画 ideal linear scaling 虚线
+- 线性扩展有可解释的参照时标出理想线及参考点
 
 **2. Weak Scaling**
 - 问题规模随资源等比增加
@@ -276,7 +277,7 @@ HPC 论文的 Background 需覆盖两个方面：
 **4. Performance Breakdown**
 - Baseline → +Opt1 → +Opt2 → +Opt3 → Full
 - 每步 incremental improvement
-- 展示每个优化的独立贡献
+- 解释各步在该顺序下的增量。要归因独立贡献，控制顺序与交互影响
 
 **5. vs. State-of-the-art**
 - 和最新 vendor library / 已发表工作比较
@@ -318,11 +319,11 @@ HPC 论文的实验配置必须**极其精确**：
 </div>
 
 <div style="margin-bottom: 24px;">
-<h4 style="margin: 0 0 8px 0; color: var(--accent-primary);">2. Scaling Plot（最核心）</h4>
+<h4 style="margin: 0 0 8px 0; color: var(--accent-primary);">2. Scaling Plot（研究扩展性时）</h4>
 <p style="margin: 0; font-size: 0.9rem; color: var(--text-secondary);">
 <strong>Strong scaling</strong>：X = #GPUs (log)；Y = Speedup (log)；画 ideal linear 虚线<br/>
 <strong>Weak scaling</strong>：X = #GPUs；Y = Efficiency (%)；理想是水平 100% 线<br/>
-<strong>要点</strong>：双 log 坐标最清晰；ideal line 用灰色虚线；标注 efficiency 数字；大规模（>100 nodes）数据点最重要
+<strong>要点</strong>：跨度大时可用双对数轴，标清效率基准与变化拐点
 </p>
 </div>
 
@@ -373,18 +374,18 @@ HPC 论文的实验配置必须**极其精确**：
 
 | 原则 | 要求 |
 |------|------|
-| Log-log scale 是默认 | Scaling 图、Roofline 图必须用 log scale |
+| 坐标尺度 | 按范围和读数需要选择，标清单位和对数底 |
 | 标注绝对数字 | 不只有 speedup，还要有 FLOPS 或秒数 |
-| 画 theoretical peak / ideal 参考线 | 让 reader 知道距离极限多远 |
+| 理论峰值或理想参考线 | 上界有明确定义且可比时使用 |
 | 多种 problem size | 证明方法的通用性 |
-| Error bar 必须有 | 多次运行的 std/min/max |
-| 图中标注硬件信息 | "4× A100 80GB, NVLink 600GB/s" |
+| 不确定性 | 重复测量说明次数与离散程度，误差线注明定义 |
+| 图注交代关键硬件条件 | "4× A100 80GB, NVLink 600GB/s" |
 
 ---
 
 ## Abstract 写法
 
-HPC 论文 abstract 的固定模式（150-250 词）：
+计算密集型论文的备选信息如下。以数据移动、通信或时延为主时改用相应指标，按因果关系串起原理与实测发现。
 
 1. 应用/问题重要性
 2. 性能挑战（`achieve only N% of peak / take X hours`）
@@ -410,8 +411,8 @@ HPC 论文 abstract 的固定模式（150-250 词）：
 |------|------|----------|
 | Arithmetic Intensity | FLOP/Byte | 判断 compute/memory bound |
 | Parallel Efficiency | actual_speedup / ideal_speedup | Scaling 评价 |
-| Strong Scaling | 固定问题规模的并行扩展性 | 必做实验 |
-| Weak Scaling | 增长问题规模的并行扩展性 | 必做实验 |
+| Strong Scaling | 固定问题规模的并行扩展性 | 固定总任务时选用 |
+| Weak Scaling | 增长问题规模的并行扩展性 | 固定每单元负载时选用 |
 | Roofline | 性能上界可视化模型 | 性能分析 |
 | Time-to-solution | 端到端执行时间 | 最终评价指标 |
 | Fraction of peak | 达到理论峰值的百分比 | 性能评价 |
@@ -433,19 +434,19 @@ HPC 论文 abstract 的固定模式（150-250 词）：
 <div style="background: var(--bg-card); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 20px; margin: 16px 0; font-size: 0.9rem;">
 
 - ☐ 性能对比基于公平 baseline（同硬件、同精度、同编译选项）？
-- ☐ 有 strong scaling 和/或 weak scaling 实验？
+- ☐ 若声称可扩展，实验是否采用适当的负载增长方式？
 - ☐ 有绝对性能数字（FLOPS / bandwidth / time）？
-- ☐ 有 fraction of peak 或 roofline 分析？
+- ☐ 若讨论硬件上限，峰值或 Roofline 的比较口径是否一致？
 - ☐ 有 performance breakdown 展示每个优化的贡献？
 - ☐ 有与最新 vendor library / SOTA 的比较？
-- ☐ 实验在大规模上验证（不只单节点）？
+- ☐ 验证规模能支持声称的适用范围吗？
 - ☐ 报告了 variance / error bars？
 - ☐ 实验配置描述详细到可复现？
 - ☐ 优化方法的 generality 有讨论？
 - ☐ 代码开源 / artifact 准备好了？
 - ☐ Scaling 图有 ideal line？
-- ☐ 所有图有绝对性能数字？
-- ☐ SC 双盲要求已满足（去除身份信息、自引用第三人称）？
+- ☐ 性能比较能查到对应绝对量吗？
+- ☐ 已核对当年目标赛道的匿名和披露要求？
 
 </div>
 

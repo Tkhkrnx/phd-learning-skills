@@ -23,6 +23,8 @@ The review note must do more than explain the paper. Under each of Questions 1â€
 
 When a supplied PPT is the user's final delivery, compare the note with its actual slide wording, explanation depth, and evidence. A structurally complete note that contains only headings or compressed summaries is not complete; it must let the user recover the same problem statement and argument at comparable depth. Preserve the user's slide narrative where sound, and correct only claims contradicted by the paper or important evidence.
 
+Apply the [independent review checks](../shared/writing/manuscript-review.md) when assessing a claim or reconsidering a criticism. Preserve the six questions and stage-specific deliverables.
+
 These questions are a reasoning structure, not a quota of flaws. Explain what the paper does well. For each consequential concern, cite the exact manuscript location, state whether it is a false claim, an unclear explanation, an alternative explanation not isolated by the experiments, or an optional extension, explain its effect, and state the smallest useful clarification or test. Check whether the point is already addressed elsewhere. Do not write the formal reviewer report in Stage 1.
 
 ## Stage 2: formal reviewer report after the presentation

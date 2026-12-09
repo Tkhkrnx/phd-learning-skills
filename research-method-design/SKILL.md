@@ -9,6 +9,8 @@ Derive a testable method from an established systems, architecture, or LLM infer
 
 ## Core workflow
 
+When asked what still needs testing, first state whether the current claim actually lacks decisive evidence. Zero required experiments is a valid answer. Put tests for a more ambitious claim under that explicit condition, separate from the minimum for the current claim. Never revive a discarded objective by suggesting a mandatory experiment for it.
+
 1. Verify the declarative problem, relevant boundary, and nearest-method failure.
 2. Derive the root challenge from that failure, not from a preferred component.
 3. Compare serious candidate principles and their feasible system carriers.
@@ -24,11 +26,15 @@ Use the chain `problem condition -> prior-method failure -> root challenge -> tr
 
 For open-ended inspiration, also work from a source-domain principle toward a natural target setting, then test whether its problem is real and survives prior work. Keep that candidate provisional; do not require a frozen problem merely to explore an idea. A transfer must change a design decision, not just rename an existing proposal with an analogy.
 
+Before adopting a challenge, explain why the obvious approach falls short. Compare with the strongest simple composition and identify the added knowledge, capability, principle or trade-off. Several choices may jointly resolve one challenge or address multiple challenges. Reconsider novelty if ordinary tuning suffices.
+
 ## Collaboration contract
 
 Lead with sourced candidate principles, causal mappings, and serious alternatives. Ask the user to compare the decisive assumption, trade-off, failure case, or engineering constraint when that judgment can change the design; yes/no approval or a bare option choice is not enough. Keep rankings provisional until the relevant evidence and the user's reasoning support convergence. Do not finish a consequential method choice as an agent-only monologue, but do not impose a fixed number of challenges, candidates, or turns.
 
 ## Load on demand
+
+- For existing results, experimental RQs, claims or supplemental tests, read [experiment evidence design](../shared/expert-skill-references/experiment_evidence_design.md). Inventory the original evidence before proposing new work. Work backward from the proposed conclusion to discriminating observations, then forward from actual results to what can be claimed.
 
 - Read [deep method workflow](references/deep-workflow.md) when several mechanism families, cross-domain transfers, or system-carrier trade-offs must be compared.
 - Read `../shared/expert-skill-references/research_evidence_acquisition.md` before ranking literature-backed methods; use its mechanism-inspiration route only.

@@ -1,5 +1,11 @@
 version: 2
 cases:
+  - id: submission-audit-alias
+    user_prompt: "用投稿前检查 skill，看现有证据够不够。"
+    expected: cs-paper-submission-check
+  - id: ordinary-figure-revision
+    user_prompt: "图表太挤了，改好再编译一下。"
+    expected: none
   - id: route-academic-metadata-search
     user_prompt: "用学术检索 skill 查来源并导出 bib。"
     expected: nature-academic-search

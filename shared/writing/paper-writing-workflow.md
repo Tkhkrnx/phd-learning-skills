@@ -2,6 +2,10 @@
 
 Keep the systems/HPC skill as the primary entrypoint. Choose the stages needed by the user's task, not a mandatory research pipeline for every paragraph.
 
+## Revision scope
+
+Start from the actual build entry and current authorized version. Track protected text, requested edits, the complete approved plan, later additions, deferred items and available verification. A follow-up adds to the plan unless it supersedes a decision. If a new result conflicts with protected text, report it before changing that text. For plan-only or discussion turns, keep changes in the conversation. When authorized to edit, inspect the final diff against that baseline, recheck every requested change, and keep generated files and unrelated edits out of commits unless requested.
+
 ## Contribution and section logic
 
 Recover the current manuscript version, verified results, target passage, intended contribution, and user's terminology. A substantial rewrite starts with the argument: phenomenon -> importance -> closest work's actual capabilities/assumptions -> concrete limitation and consequence -> contribution -> supporting result. A contribution may be a mechanism, method, analysis, or empirical finding; do not force a new system narrative.
@@ -28,7 +32,7 @@ Never suppress adverse results, overhead, failed cases, strong baselines, or mea
 
 ## Reviewer response and resumable revision
 
-For a revision task, create or update the project's existing response/revision matrix; avoid a parallel tracking system. Track review ID and verbatim concern, interpretation, action, manuscript location, evidence/test/result, status, and unresolved disagreement. Distinguish proposed, changed, verified, and deferred. A proposed experiment is not a completed revision. Retain review IDs across drafts.
+For a tracked reviewer-response task, create or update the project's existing response/revision matrix; avoid a parallel tracking system. Track review ID and verbatim concern, interpretation, action, manuscript location, evidence/test/result, status, and unresolved disagreement. Distinguish proposed, changed, verified, and deferred. A proposed experiment is not a completed revision. Retain review IDs across drafts.
 
 Use `revision_tracker.py` for deterministic path/locator/status checks if a machine-readable matrix is useful. Its check cannot assess whether the scientific response is adequate. Re-read the revised context, check facts/citations/conditions against the prior version, and verify the linked evidence before calling a row verified. A user's final assessment remains theirs; do not silently change their review judgment.
 

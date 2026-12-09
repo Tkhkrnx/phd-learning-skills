@@ -11,14 +11,21 @@ description: Write or revise an HPC paper for venues such as SC, PPoPP, ICS, or 
 
 ## 工作流
 
+继承当前项目《写作指南》的七问、用户确认的原文和实测证据。先界定允许修改的部分，合并已批准方案与后续补充，按范围交付并检查差异。已定研究主线直接沿用，遇到会改变结论的冲突再讨论。只加载任务所需的指南。
+
+- 重组、续写、学习范文或核对章节关系时用[全文论证](../shared/writing/manuscript-argument.md)。引言按摘要的逻辑展开，各段补足下一步需要的信息。
+- 润色或双语对照时用[学术表达](../shared/writing/academic-expression.md)。
+- 选图、绘制、重绘或检查版面时用[论文图表设计](../shared/writing/paper-figure-design.md)。
+- 盘点实验或决定补测时用[实验证据设计](../shared/expert-skill-references/experiment_evidence_design.md)。投稿前审查用[独立评审](../shared/writing/manuscript-review.md)。
+
 按任务加载[共用写作与修订流程](../shared/writing/paper-writing-workflow.md)：贡献/结构修改先梳理论证，引用疑问查原文支撑，单纯润色只做表达检查，审稿修订维护意见到修改和验证的对应关系。硬件、精度、测量范围和失败案例不得在润色时消失。
 
-1. 明确论文对象、目标 venue、硬件/编程模型、问题规模、对比对象和当前材料（提纲、稿件、结果或 profiler trace）。根据指南的四种 HPC 论文类型确定叙事重心。
-2. 建立 claim–evidence 表：每个贡献或性能结论必须对应问题证据、优化机制、测量指标和图/表。删除或降级无法由证据支撑的 claim。
+1. 明确论文对象、目标 venue、硬件/编程模型、问题规模、对比对象和当前材料（提纲、稿件、结果或 profiler trace）。参考贡献类型选叙事重心，允许跨类型和实证工作。
+2. 建立 claim–evidence 表：每个贡献或性能结论必须对应问题证据、优化机制、测量指标和图/表。对越界主张提出证据支持的改写，保留用户锁定内容。
 3. 构建 motivation：用 profiling breakdown、瓶颈归因、peak-efficiency gap 与 scaling bottleneck 量化优化空间。让每个优化点可追溯到一个已测瓶颈。
 4. 按“问题 → insight → 方法 → 开销分析”展开每个优化，并说明其利用的算法或硬件性质；给出必要的伪代码、示意图或定量模型。
-5. 按 HPC 评价链组织实验：公平 baseline、绝对性能、strong/weak scaling、fraction of peak/roofline、逐步 breakdown、SOTA/vendor comparison，以及适用时的性能模型验证。区分 kernel-level 与端到端结果。
-6. 审核图、abstract 与语言：报告精确数字和实验条件，画 ideal/theoretical-peak 参考线，图注自包含；abstract 必须包含问题、性能挑战、核心方法、关键技术和结果数字。
+5. 从计算量、访存、通信、并行度、资源利用、重叠或工作量变化中找出实测收益来源。在同等工作与质量下比较，明确精度变化的代价。区分算子、模块、应用与端到端结果，跨层推断要有对应测量。
+6. 摘要突出解决的困难、核心原理、最强发现与定量依据。根据主张选择扩展性、峰值效率、硬件对照或模型验证。优先报告可解释的绝对量和适用条件。
 
 ## 交付形式
 
@@ -35,7 +42,7 @@ description: Write or revise an HPC paper for venues such as SC, PPoPP, ICS, or 
 - 不把不同硬件、精度或编译选项的结果当作公平比较。
 - 不用“efficient”“near-linear”“significant”等空泛表述替代绝对数字、peak fraction 或 parallel efficiency。
 - 不让 Design 与 Motivation 脱节；每个优化都要回答“消除了哪个瓶颈、为何预计有效”。
-- 不把单节点结果宣称为可扩展性；在论文范围允许时，报告 strong/weak scaling 与大规模行为。
+- 节点内与跨节点扩展分别论证，按固定总工作或固定每单元工作选择 strong/weak scaling。
 - 不把未执行的实验、未验证的瓶颈归因或预期 speedup 写成事实。
 
 ## 参考资料

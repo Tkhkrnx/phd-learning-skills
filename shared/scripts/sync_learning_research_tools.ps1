@@ -21,7 +21,7 @@ $packageRoots = @(
     "systems-paper-writing", "hpc-paper-writing", "reference-validation-report",
     "shared\writing", "shared\search"
 )
-$relativePaths = @("shared\__init__.py")
+$relativePaths = @("shared\__init__.py", "shared\expert-skill-references\experiment_evidence_design.md")
 foreach ($package in $packageRoots) {
     $relativePaths += Get-ChildItem -LiteralPath (Join-Path $sourceRootPath $package) -Recurse -File |
         Where-Object { $_.FullName -notmatch '[\\/](__pycache__|\.cache)[\\/]' -and $_.Extension -ne '.pyc' } |

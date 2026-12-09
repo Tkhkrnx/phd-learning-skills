@@ -39,6 +39,12 @@ $requiredPaths = @(
     "explicit-skill-router\SKILL.md",
     "explicit-skill-router\aliases.yaml",
     "explicit-skill-router\agents\openai.yaml",
+    "shared\expert-skill-references\experiment_evidence_design.md",
+    "shared\writing\manuscript-review.md",
+    "shared\writing\manuscript-argument.md",
+    "shared\writing\academic-expression.md",
+    "shared\writing\paper-figure-design.md",
+    "shared\writing\paper-writing-workflow.md",
     "shared\scripts\enforce_explicit_skill_policy.py"
 )
 $requiredPaths += $protectedSkillNames | ForEach-Object { "$_\SKILL.md" }

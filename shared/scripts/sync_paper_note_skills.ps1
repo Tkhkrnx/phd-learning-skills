@@ -35,6 +35,7 @@ $requiredPaths = @(
     "paper-presentation-builder\assets\batchgen-template.json",
     "paper-presentation-builder\assets\batchgen-preview.png",
     "shared\expert-skill-references\paper_explanation.md",
+    "shared\writing\manuscript-review.md",
     "shared\expert-skill-references\note_storage.md",
     "shared\__init__.py",
     "shared\paper_note_materials.py"
