@@ -26,7 +26,9 @@ Use the chain `problem condition -> prior-method failure -> root challenge -> tr
 
 For open-ended inspiration, also work from a source-domain principle toward a natural target setting, then test whether its problem is real and survives prior work. Keep that candidate provisional; do not require a frozen problem merely to explore an idea. A transfer must change a design decision, not just rename an existing proposal with an analogy.
 
-Before adopting a challenge, explain why the obvious approach falls short. Compare with the strongest simple composition and identify the added knowledge, capability, principle or trade-off. Several choices may jointly resolve one challenge or address multiple challenges. Reconsider novelty if ordinary tuning suffices.
+Before adopting a challenge, explain why the obvious approach falls short. Where challenges overlap, grant the other designs their intended behavior. Find a case where the remaining decision still fails, then try the simplest repair with the same information and authority. If it suffices, merge the challenges or describe the step as implementation detail. Where only the combination matters, explain the interaction. For a separate contribution, identify the difference in capability, knowledge or trade-off and how to test it.
+
+When a result contradicts expectations, check measurement validity and comparability first. If the comparison holds, locate the premise it tests. A rival matching the outcome may remove an advantage while leaving the underlying need intact. Trace the consequence back to the affected claim, design choice or problem definition and forward to the comparison that could still distinguish them. State what survives and why. Flag conflicts with approved text before changing it.
 
 ## Collaboration contract
 
