@@ -7,6 +7,10 @@ description: Design and compare methods for an established systems research prob
 
 Derive a testable method from an established systems, architecture, or LLM inference/serving problem. Recover what principle the user wants to borrow and which outcome comes first. Distinguish the research opportunity, the best known baseline and the project setting where the idea will be tested. The method may combine mechanisms, representations, measurement, analysis, models or experiments.
 
+Read this entrypoint in full. If output is truncated, retrieve missing lines in bounded sections, including the relevant sections of routed references. Keyword matches alone can omit decision rules.
+
+For an independent synthesis, first distinguish what has been delivered from what would constitute a research contribution. Preserve the strongest diagram, worked example, measurements and counterexample from the old version. Keep them in place or move them to an identified destination. Replacement prose or a plan for a future figure must preserve the explanation a reader could previously follow.
+
 ## Core workflow
 
 When asked what still needs testing, first state whether the current claim actually lacks decisive evidence. Zero required experiments is a valid answer. Put tests for a more ambitious claim under that explicit condition, separate from the minimum for the current claim. Never revive a discarded objective by suggesting a mandatory experiment for it.
@@ -38,9 +42,9 @@ When an overview or figure is requested, follow [paper figure design](../shared/
 
 Derive experiments from this account. Test the complete outcome first, then identify the decision each mechanism changes under matched conditions. Separate evidence of present-day burden from evidence of comparative gain. If a simpler approach achieves the same outcome, measure any claimed savings with comparable inputs, permissions, reuse and implementation effort, or narrow the claim.
 
-For Questions 4–5, open the design overview with the decision the core idea changes and why that addresses the gap in Question 3. Trace the same example through the overview figure and the hardest design choices. Explain where the example stops generalizing.
+Question 4 is the shortest explanation of what changes and why it works. Trace one object through the old and new paths. Move baseline comparisons, novelty judgments and future work to their own answers. For Question 5, show why the obvious fix fails for each remaining decision, how the mechanism addresses that failure, what must remain true and what happens outside its scope. Keep a useful diagram alongside the explanation even when no new illustration was requested.
 
-For Questions 6–7, judge success by the original promise in Question 1. Separate end-to-end outcomes, explanations of those outcomes and costs. In Discussion, start with the most consequential limitation and its cause. State what a future remedy must preserve. In Conclusion, give the transferable finding and the conditions where it holds. Keep both provisional before measurement.
+Derive Question 6 from the original promise, the strongest alternative and the outstanding design choices. For competing explanations, specify a controlled intervention and different predicted observations. For Question 7 lead with the strongest supported finding, then explain the most informative contrary case using its measured components. Keep causal hypotheses distinct. Put limits that change the meaning next to the result and gather remaining qualifications in Discussion. Conclude with the conditions under which a reader should change a decision. Before measurement keep the alternative conclusions provisional.
 
 ## Collaboration contract
 

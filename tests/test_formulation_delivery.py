@@ -32,9 +32,32 @@ class FormulationDeliveryTests(unittest.TestCase):
             with self.subTest(relative=relative):
                 self.assertIn(header, (ROOT / relative).read_text(encoding="utf-8"))
 
+    def test_relevance_is_internal_on_all_routes(self):
+        for route in ("research-problem-formulation/SKILL.md",
+                      "research-problem-formulation/references/deep-workflow.md",
+                      "shared/expert-skill-references/seven_question_research_outputs.md"):
+            text = (ROOT / route).read_text(encoding="utf-8")
+            with self.subTest(route=route):
+                self.assertIn("three internal groups", text)
+                self.assertIn("technique or a short description", text)
+                self.assertIn("Never use relevance labels", text)
+                self.assertNotIn("one row per category", text)
+
     def test_accepted_example_renders_two_distinct_paragraphs(self):
         text = (ROOT / "shared/tests/research_workflow_requirements_zh.md").read_text(encoding="utf-8")
         first_answer = text.split("1. **问题是什么？**", 1)[1].split("\n2. ", 1)[0]
         self.assertRegex(first_answer, re.compile(
             r"^   \*\*背景：\*\*[^。！？\n]+。\n\n   \*\*问题：\*\*[^。！？\n]+。$", re.M
         ))
+
+    def test_independent_review_fixture_keeps_the_counterexample(self):
+        guide = (ROOT / "shared/tests/research_workflow_requirements_zh.md").read_text(encoding="utf-8")
+        case = guide.split("## 独立复盘验收", 1)[1].split("## ", 1)[0]
+        prompt, rubric = case.split("**判读**", 1)
+        # Validate the test input, not the model's performance on it.
+        changes = re.findall(r"(\d+) ms (?:增|降)至 (\d+) ms", prompt)
+        total, waiting, remaining = [(int(a), int(b)) for a, b in changes]
+        self.assertEqual(total, tuple(a + b for a, b in zip(waiting, remaining)))
+        self.assertGreater(total[1], total[0])
+        self.assertLess(remaining[1], remaining[0])
+        self.assertIn("配对差", rubric)
