@@ -30,13 +30,25 @@ Before adopting a challenge, explain why the obvious approach falls short. Where
 
 When a result contradicts expectations, check measurement validity and comparability first. If the comparison holds, locate the premise it tests. A rival matching the outcome may remove an advantage while leaving the underlying need intact. Trace the consequence back to the affected claim, design choice or problem definition and forward to the comparison that could still distinguish them. State what survives and why. Flag conflicts with approved text before changing it.
 
+For an existing system, check coverage in both directions before presenting the design. Trace a normal operation and a consequential change or failure through actual calls. Then revisit the source responsibilities and prior findings for any decision missing from that account. Look especially between stages: who translates shared rules into local actions, who starts and supervises execution, which external owner can act, what distinguishes invocation from effect, how evidence can be lost or delayed, and how partial completion is reconciled. Mark which paths are connected, separate prototypes, or proposals. Count neither files nor feature names as proof of coverage.
+
+Organize by unresolved decisions. Grant the previous step success, show what can still go wrong, then explain the mechanism, concrete carrier, limit and discriminating observation together. Fold implementation choices into the challenge they resolve when that makes a single chapter clearer. Put validation infrastructure with the evidence it supports. Keep the coverage audit internal unless requested.
+
+When an overview or figure is requested, follow [paper figure design](../shared/writing/paper-figure-design.md). Give the overview one concrete object to trace through the system. Distinguish the existing path from new decisions and show how outcomes feed back. Move hard-to-see differences to focused diagrams, such as a matched comparison, a change of identity or competing event orders. Check that the reader can infer what changed and why the outcome differs without reading a module inventory. Verify labels, arrows and scope against the narrative and inspect rendered figures at publication size and in grayscale.
+
+Derive experiments from this account. Test the complete outcome first, then identify the decision each mechanism changes under matched conditions. Separate evidence of present-day burden from evidence of comparative gain. If a simpler approach achieves the same outcome, measure any claimed savings with comparable inputs, permissions, reuse and implementation effort, or narrow the claim.
+
+For Questions 4–5, open the design overview with the decision the core idea changes and why that addresses the gap in Question 3. Trace the same example through the overview figure and the hardest design choices. Explain where the example stops generalizing.
+
+For Questions 6–7, judge success by the original promise in Question 1. Separate end-to-end outcomes, explanations of those outcomes and costs. In Discussion, start with the most consequential limitation and its cause. State what a future remedy must preserve. In Conclusion, give the transferable finding and the conditions where it holds. Keep both provisional before measurement.
+
 ## Collaboration contract
 
 Lead with sourced candidate principles, causal mappings, and serious alternatives. Ask the user to compare the decisive assumption, trade-off, failure case, or engineering constraint when that judgment can change the design; yes/no approval or a bare option choice is not enough. Keep rankings provisional until the relevant evidence and the user's reasoning support convergence. Do not finish a consequential method choice as an agent-only monologue, but do not impose a fixed number of challenges, candidates, or turns.
 
 ## Load on demand
 
-- For existing results, experimental RQs, claims or supplemental tests, read [experiment evidence design](../shared/expert-skill-references/experiment_evidence_design.md). Inventory the original evidence before proposing new work. Work backward from the proposed conclusion to discriminating observations, then forward from actual results to what can be claimed.
+- For Questions 6–7 (including chat), existing results, experimental RQs, Discussion or supplemental tests, read [experiment evidence design](../shared/expert-skill-references/experiment_evidence_design.md). Inventory the original evidence before proposing new work. Work backward from the proposed conclusion to discriminating observations, then forward from actual results to what can be claimed.
 
 - Read [deep method workflow](references/deep-workflow.md) when several mechanism families, cross-domain transfers, or system-carrier trade-offs must be compared.
 - Read `../shared/expert-skill-references/research_evidence_acquisition.md` before ranking literature-backed methods; use its mechanism-inspiration route only.
